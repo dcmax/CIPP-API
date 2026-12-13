@@ -1,0 +1,15 @@
+name: Sync upstream
+on:
+  schedule:
+    - cron: '23 3 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Merge upstream into master
+        run: gh repo sync "${{ github.repository }}" -b master
+        env:
+          GH_TOKEN: ${{ secrets.SYNC_PAT }}
